@@ -2,6 +2,8 @@
 
 **SpectoV National Hackathon '26 · Web Development Track · SNH-WD-01**
 
+**Live demo:** https://snh-lac.vercel.app
+
 Close the tab, lose Wi-Fi, crash the browser, switch to your tablet, or come back next week. StateSync rebuilds exactly where you were: the screen, the half-finished workflow, the unsaved edits, the selection, the scratch calculation, and even the cursor inside the field you were typing in.
 
 The demo app is a collaborative **dashboard designer**, the scenario from the problem statement: *"starts designing a dashboard on Laptop A → loses internet → opens Tablet B."*
