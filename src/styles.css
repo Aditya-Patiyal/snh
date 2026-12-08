@@ -2028,6 +2028,21 @@ textarea:disabled {
   display: none;
 }
 
+/* Keep "Welcome back" / handoff / offline banners readable when a restored
+   dialog (e.g. the wizard) is open: banners float above the backdrop and the
+   dialog sits lower so the two don't overlap. */
+@media (min-width: 761px) {
+  .banners {
+    position: relative;
+    z-index: 61;
+  }
+
+  .app:has(.banners > *) ~ .modal-back {
+    align-items: end;
+    padding-bottom: 24px;
+  }
+}
+
 /* ---------- responsive ---------- */
 
 @media (max-width: 1100px) {
