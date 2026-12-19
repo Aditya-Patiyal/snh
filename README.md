@@ -27,8 +27,10 @@ Development with hot reload: `npm run dev` → http://localhost:5173
 Tests:
 
 ```bash
-npm test                       # unit: clock, CRDT convergence, permissions, conflicts
+npm test                       # unit: clock, CRDT convergence, permissions, conflicts,
+                               #       client outbox (offline queue) and permission rollback
 node tests/e2e-protocol.mjs    # e2e: two simulated devices against the running server
+                               #      (server on another port? PORT=4000 or SYNC_URL=ws://host:4000/sync)
 ```
 
 ---
