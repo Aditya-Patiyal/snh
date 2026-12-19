@@ -198,7 +198,10 @@ function Header({ onMenu, onXray, xray, onPanel }: { onMenu: () => void; onXray:
         <span className="avatar online">{engine.id.user.slice(0, 1).toUpperCase()}</span>
         <span className="hide-sm">
           {engine.id.user}
-          {engine.role && <span className={`tag role-${engine.role}`}>{engine.role}</span>}
+          <span className={`tag role-${engine.role}`} title={engine.roleIsLocal ? 'Local role until the sync server confirms it' : undefined}>
+            {engine.role}
+            {engine.roleIsLocal ? ' (local)' : ''}
+          </span>
         </span>
       </span>
     </header>

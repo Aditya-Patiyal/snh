@@ -176,8 +176,19 @@ export class SyncEngine {
     return val as T;
   }
 
-  get role(): 'owner' | 'editor' | 'viewer' | undefined {
-    return this.get(`acl/${this.id.user}`);
+  /**
+   * The user's role. Roles are granted by the server; until one has been (first
+   * visit, sync server unreachable) the user works as owner of their local copy.
+   * This is only a UI decision: the server re-checks every queued op when it
+   * connects and rejects (and the client rolls back) anything the real role forbids.
+   */
+  get role(): 'owner' | 'editor' | 'viewer' {
+    return this.get(`acl/${this.id.user}`) ?? 'owner';
+  }
+
+  /** True while the role above is the local default, not one a server granted. */
+  get roleIsLocal(): boolean {
+    return this.get(`acl/${this.id.user}`) === undefined;
   }
 
   // ---------------------------------------------------------------- writing
