@@ -21,6 +21,28 @@ export type EngineEvent =
   | { type: 'synced'; pulled: number; pushed: number };
 
 const PING_EVERY = 5000;
+
+/**
+ * Where the sync server lives. Set VITE_SYNC_URL (e.g. wss://sync.example.com/sync)
+ * when the client is hosted separately from server/index.js (static hosts such as
+ * Vercel cannot run the WebSocket server). Unset, it falls back to /sync on the
+ * page's own host, which is what `npm start` and the Vite dev proxy serve.
+ */
+export function syncUrl(): string {
+  const configured = (import.meta.env.VITE_SYNC_URL as string | undefined)?.trim();
+  if (configured) return configured;
+  const proto = location.protocol === 'https:' ? 'wss' : 'ws';
+  return `${proto}://${location.host}/sync`;
+}
+
+/** HTTP base of the sync server (for /api/*), derived from syncUrl(). Empty = same origin. */
+export function syncApiBase(): string {
+  const configured = (import.meta.env.VITE_SYNC_URL as string | undefined)?.trim();
+  if (!configured) return '';
+  const u = new URL(configured);
+  u.protocol = u.protocol === 'wss:' ? 'https:' : 'http:';
+  return u.origin;
+}
 const PONG_TIMEOUT = 4000;
 
 export class SyncEngine {
@@ -226,8 +248,7 @@ export class SyncEngine {
     if (this.destroyed || this.simulatedOffline || this.sock) return;
     clearTimeout(this.retryTimer);
     this.setStatus('connecting');
-    const proto = location.protocol === 'https:' ? 'wss' : 'ws';
-    const sock = new WebSocket(`${proto}://${location.host}/sync`);
+    const sock = new WebSocket(syncUrl());
     this.sock = sock;
     sock.onopen = () => {
       if (this.sock !== sock) return;
