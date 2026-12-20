@@ -1,9 +1,12 @@
 // End-to-end check against a RUNNING server (npm start), speaking the real
 // wire protocol as two devices. Run: node tests/e2e-protocol.mjs
+// The server is found at SYNC_URL if set, else ws://localhost:$PORT/sync
+// (PORT defaults to 3000, the same default as server/index.js).
 import WebSocket from 'ws';
 import { HybridClock } from '../shared/hlc.js';
 
-const URL = process.env.SYNC_URL || 'ws://localhost:3000/sync';
+const URL = process.env.SYNC_URL || `ws://localhost:${process.env.PORT || 3000}/sync`;
+const HTTP = new globalThis.URL(URL.replace(/^ws/, 'http')).origin;
 const WS = `e2e${Date.now().toString(36)}`;
 let failures = 0;
 const check = (ok, msg) => {
@@ -129,6 +132,6 @@ const presence = [...tablet.inbox].reverse().find((m) => m.t === 'presence');
 check(presence?.devices.filter((d) => d.online).length === 3, 'server reports 3 online devices');
 
 await Promise.all([laptop.close(), tablet.close(), guest.close()]);
-await fetch(`http://localhost:3000/api/reset?ws=${WS}`, { method: 'POST' });
+await fetch(`${HTTP}/api/reset?ws=${WS}`, { method: 'POST' });
 console.log(failures ? `\n${failures} check(s) FAILED\n` : '\nAll checks passed\n');
 process.exit(failures ? 1 : 0);

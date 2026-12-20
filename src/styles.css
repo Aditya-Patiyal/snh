@@ -511,9 +511,14 @@ textarea:disabled {
   margin-top: 8px;
 }
 
+/* Sign-in is often done on a phone: keep touch targets at 44px or more. */
+.login-card input {
+  height: 44px;
+}
+
 .login-card .btn {
   margin-top: 16px;
-  height: 40px;
+  height: 44px;
 }
 
 /* ---------- app layout ---------- */

@@ -24,11 +24,15 @@ Open the LAN address on a phone or tablet on the same Wi-Fi and sign in with the
 
 Development with hot reload: `npm run dev` → http://localhost:5173
 
+**Hosting the client and the sync server separately.** A static host such as Vercel cannot run `server/index.js`. Deploy the server on a Node host (it listens on `$PORT`; set `DATA_DIR` for where workspaces are saved), then build the client with `VITE_SYNC_URL=wss://<your-server-host>/sync`. Without `VITE_SYNC_URL` the client connects to `/sync` on its own host, which is what `npm start` serves. If the server can't be reached, the app keeps working locally and says so.
+
 Tests:
 
 ```bash
-npm test                       # unit: clock, CRDT convergence, permissions, conflicts
+npm test                       # unit: clock, CRDT convergence, permissions, conflicts,
+                               #       client outbox (offline queue) and permission rollback
 node tests/e2e-protocol.mjs    # e2e: two simulated devices against the running server
+                               #      (server on another port? PORT=4000 or SYNC_URL=ws://host:4000/sync)
 ```
 
 ---

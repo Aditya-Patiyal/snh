@@ -9,6 +9,7 @@ import { HandoffBanner, ResumeBanner } from './Banners';
 import { XRay } from './XRay';
 import { Icon } from './icons';
 import { PublishProvider } from './publish';
+import { syncApiBase } from '../../sync/engine';
 
 export function Shell({ initialResume, onSignOut }: { initialResume: ResumeSummary | null; onSignOut: () => void }) {
   const engine = useEngine();
@@ -104,7 +105,8 @@ export function Shell({ initialResume, onSignOut }: { initialResume: ResumeSumma
             <HandoffBanner />
             {engine.status === 'offline' && (
               <div className="offline-strip">
-                <Icon name="wifiOff" /> You’re offline. Keep working — {engine.outbox.size ? `${engine.outbox.size} change(s) are` : 'changes will be'} saved on this device and sync when the
+                <Icon name="wifiOff" /> {navigator.onLine ? 'Can’t reach the sync server.' : 'You’re offline.'} Keep working —{' '}
+                {engine.outbox.size ? `${engine.outbox.size} change(s) are` : 'changes will be'} saved on this device and sync when the
                 connection returns.
               </div>
             )}
@@ -134,7 +136,7 @@ function Header({ onMenu, onXray, xray, onPanel }: { onMenu: () => void; onXray:
 
   const reset = async () => {
     if (!confirmReset) return setConfirmReset(true);
-    await fetch(`/api/reset?ws=${encodeURIComponent(engine.id.ws)}`, { method: 'POST' }).catch(() => {});
+    await fetch(`${syncApiBase()}/api/reset?ws=${encodeURIComponent(engine.id.ws)}`, { method: 'POST' }).catch(() => {});
     await engine.wipeLocal();
     location.reload();
   };
@@ -196,7 +198,10 @@ function Header({ onMenu, onXray, xray, onPanel }: { onMenu: () => void; onXray:
         <span className="avatar online">{engine.id.user.slice(0, 1).toUpperCase()}</span>
         <span className="hide-sm">
           {engine.id.user}
-          {engine.role && <span className={`tag role-${engine.role}`}>{engine.role}</span>}
+          <span className={`tag role-${engine.role}`} title={engine.roleIsLocal ? 'Local role until the sync server confirms it' : undefined}>
+            {engine.role}
+            {engine.roleIsLocal ? ' (local)' : ''}
+          </span>
         </span>
       </span>
     </header>
