@@ -2,6 +2,7 @@
   "name": "statesync",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "StateSync Web — websites that resume themselves. SpectoV National Hackathon SNH-WD-01.",
   "scripts": {
