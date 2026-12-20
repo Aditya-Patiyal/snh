@@ -122,3 +122,7 @@ tests/               Unit tests + two-device protocol e2e
 - On an abrupt power loss, edits from the last ~250 ms (the debounce window) can be lost. Closing a tab, crashing the tab or switching apps flushes first.
 - The service worker needs HTTPS or `localhost`. Over plain LAN HTTP the app still resumes from IndexedDB, but the shell itself isn't cached for fully offline cold starts.
 - Identity is "type your name": the demo has no passwords. Production would put real auth in front of the same `user` field.
+
+## License
+
+[MIT](LICENSE) © 2026 Aditya Patiyal
