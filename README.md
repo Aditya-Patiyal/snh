@@ -24,7 +24,7 @@ Open the LAN address on a phone or tablet on the same Wi-Fi and sign in with the
 
 Development with hot reload: `npm run dev` → http://localhost:5173
 
-**Hosting the client and the sync server separately.** A static host such as Vercel cannot run `server/index.js`. Deploy the server on a Node host (it listens on `$PORT`; set `DATA_DIR` for where workspaces are saved), then build the client with `VITE_SYNC_URL=wss://<your-server-host>/sync`. Without `VITE_SYNC_URL` the client connects to `/sync` on its own host, which is what `npm start` serves. If the server can't be reached, the app keeps working locally and says so.
+**Hosting the client and the sync server separately.** A static host such as Vercel cannot run `server/index.js`. Deploy the server on a Node host (it listens on `$PORT`; set `DATA_DIR` for where workspaces are saved), then build the client with `VITE_SYNC_URL=wss://<your-server-host>/sync`. Without `VITE_SYNC_URL` the client connects to `/sync` on its own host, which is what `npm start` serves. If the server can't be reached, the app keeps working locally and says so. The live demo's server runs on Render at `snh-sync.onrender.com`; if you move it, update both `VITE_SYNC_URL` on Vercel and `connect-src` in `vercel.json`, or the browser will block the connection.
 
 Tests:
 
